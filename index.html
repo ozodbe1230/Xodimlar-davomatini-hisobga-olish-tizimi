@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xodimlar davomat tizimi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>HR SYSTEM</h2>
+    <p class="side-info">Davomat boshqaruvi</p>
+
+    <button onclick="showPage('dashboard')">🏠 Bosh sahifa</button>
+    <button onclick="showPage('employees')">👥 Xodimlar</button>
+    <button onclick="showPage('attendance')">📅 Davomat</button>
+    <button onclick="showPage('reports')">📊 Hisobotlar</button>
+
+    <div class="sidebar-bottom">Xodimlar boshqaruvi</div>
+</div>
+
+<div class="main">
+
+    <header>
+        <div>
+            <h1>Xodimlar davomatini hisobga olish</h1>
+            <p>Korxona boshqaruv tizimi</p>
+        </div>
+        <div class="date" id="today"></div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+        <h2>Bosh sahifa</h2>
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>Jami xodimlar</p>
+                <h2 id="totalEmployees">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Bugun kelganlar</p>
+                <h2 id="presentCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Kechikkanlar</p>
+                <h2 id="lateCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Kelmaganlar</p>
+                <h2 id="absentCount">0</h2>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Bugungi davomat</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Xodim</th>
+                            <th>Kelish vaqti</th>
+                            <th>Ketish vaqti</th>
+                            <th>Kechikish</th>
+                            <th>Holat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboardTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMPLOYEES -->
+    <section id="employees" class="page hidden">
+        <h2>Xodimlar ro'yxati</h2>
+
+        <div class="panel">
+            <h3>Yangi xodim qo'shish</h3>
+
+            <form id="employeeForm">
+                <input id="empId" placeholder="Xodim ID raqami" required>
+                <input id="empName" placeholder="Ism va familiya" required>
+                <input id="empPosition" placeholder="Lavozimi" required>
+                <input id="empDepartment" placeholder="Bo'lim" required>
+
+                <button type="submit" class="primary">Xodim qo'shish</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h3>Barcha xodimlar</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ism-familiya</th>
+                            <th>Lavozim</th>
+                            <th>Bo'lim</th>
+                            <th>Amal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ATTENDANCE -->
+    <section id="attendance" class="page hidden">
+        <h2>Davomatni boshqarish</h2>
+
+        <div class="panel">
+            <h3>Davomat qayd etish</h3>
+
+            <label>Xodimni tanlang:</label>
+            <select id="attendanceEmployee"></select>
+
+            <label>Sana:</label>
+            <input type="date" id="attendanceDate">
+
+            <div class="action-buttons">
+                <button class="primary" onclick="checkIn()">Ishga keldi</button>
+                <button class="success" onclick="checkOut()">Ishdan ketdi</button>
+                <button class="danger" onclick="markAbsent()">Kelmagan</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Davomat jadvali</h3>
+
+            <input type="month" id="attendanceMonth">
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sana</th>
+                            <th>Xodim</th>
+                            <th>Kelish</th>
+                            <th>Ketish</th>
+                            <th>Kechikish</th>
+                            <th>Ishlangan vaqt</th>
+                            <th>Holat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="page hidden">
+        <h2>Oylik davomat hisoboti</h2>
+
+        <div class="panel">
+            <label>Hisobot oyini tanlang:</label>
+            <input type="month" id="reportMonth">
+
+            <button class="primary" onclick="generateReport()">
+                Hisobotni chiqarish
+            </button>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Xodim</th>
+                            <th>Ish kunlari</th>
+                            <th>Kelgan kunlar</th>
+                            <th>Kechikishlar</th>
+                            <th>Kechikish daqiqalari</th>
+                            <th>Kelmagan</th>
+                            <th>Ishlangan soat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportTable"></tbody>
+                </table>
+            </div>
+
+            <div class="action-buttons">
+                <button class="success" onclick="exportExcel()">
+                    Excel yuklab olish
+                </button>
+                <button class="primary" onclick="window.print()">
+                    PDF / Chop etish
+                </button>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

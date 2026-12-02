@@ -1,0 +1,304 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f5fa;
+    display: flex;
+    color: #263247;
+}
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #17243a;
+    color: white;
+    padding: 25px 15px;
+    position: fixed;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #60a5fa;
+}
+
+.side-info {
+    text-align: center;
+    color: #aab7ca;
+    margin-bottom: 35px;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 8px 0;
+    border: none;
+    background: transparent;
+    color: white;
+    text-align: left;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.sidebar button:hover {
+    background: #30435f;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 25px;
+    font-size: 12px;
+    color: #aab7ca;
+}
+
+.main {
+    margin-left: 240px;
+    padding: 30px;
+    width: calc(100% - 240px);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #8290a5;
+}
+
+.date {
+    color: #52627a;
+    font-weight: bold;
+}
+
+.page h2 {
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card, .panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000008;
+    margin-bottom: 22px;
+}
+
+.stat-card p {
+    color: #8290a5;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: #2563eb;
+}
+
+.panel h3 {
+    margin-bottom: 20px;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #dce2eb;
+    border-radius: 7px;
+    outline: none;
+    margin: 7px 5px 12px 0;
+    background: white;
+    max-width: 100%;
+}
+
+input:focus, select:focus {
+    border-color: #2563eb;
+}
+
+button {
+    cursor: pointer;
+}
+
+.primary, .success, .danger {
+    padding: 11px 16px;
+    border: none;
+    color: white;
+    border-radius: 7px;
+    margin: 5px;
+}
+
+.primary {
+    background: #2563eb;
+}
+
+.success {
+    background: #16a36a;
+}
+
+.danger {
+    background: #dc4545;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+}
+
+th {
+    background: #f3f6fb;
+    color: #53647c;
+}
+
+td {
+    font-size: 14px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.action-buttons {
+    margin-top: 20px;
+}
+
+#employeeForm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+}
+
+#employeeForm input {
+    flex: 1;
+    min-width: 150px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+@media (max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 12px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 10px;
+    }
+
+    .side-info, .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar button {
+        display: inline-block;
+        width: auto;
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    body {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    header {
+        display: block;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .date {
+        margin-top: 10px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    #employeeForm {
+        display: block;
+    }
+
+    #employeeForm input {
+        width: 100%;
+    }
+}
+
+@media print {
+    .sidebar, header, .action-buttons, .primary, .success, .danger {
+        display: none !important;
+    }
+
+    .main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: white;
+    }
+
+    .panel {
+        box-shadow: none;
+    }
+}
